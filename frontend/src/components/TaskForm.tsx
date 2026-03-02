@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { Task, TaskCreateOrUpdate, TaskStatus } from '../types';
+import Button from "./Button"
 
 interface TaskFormProps {
   initialTask?: Task | null;
@@ -120,9 +121,12 @@ const TaskForm: React.FC<TaskFormProps> = ({
         </div>
 
         <div className="form-actions">
-          <button className="btn btn-primary" type="submit" disabled={submitting}>
+          <Button variant='primary' loading={submitting} text={submitting ? 'Saving…' : isEditing ? 'Save changes' : 'Create task'}>
+            
+          </Button>
+          {/* <button className="btn btn-primary" type="submit" disabled={submitting}>
             {submitting ? 'Saving…' : isEditing ? 'Save changes' : 'Create task'}
-          </button>
+          </button> */}
           {isEditing && onCancelEdit && (
             <button
               type="button"
